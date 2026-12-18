@@ -1,15 +1,6 @@
 #include <string>
 #include <vector>
 
-void parity_count() {
-    int evens = 0, odds = 0;
-    for (int i = 1; i <= 20; ++i) {
-        if (i % 2 == 0) evens += 1; else odds += 1;
-    }
-    (void)evens;
-    (void)odds;
-}
-
 void reverse_digits() {
     int n = 12345;
     int reversed = 0;
@@ -28,15 +19,6 @@ void count_multiples() {
     (void)count;
 }
 
-void divisor_count() {
-    int n = 36;
-    int count = 0;
-    for (int d = 1; d <= n; ++d) {
-        if (n % d == 0) count += 1;
-    }
-    (void)count;
-}
-
 extern "C" int sable_hollow();
 extern "C" void misty_spruce();
 extern "C" void misty_crescent();
@@ -44,13 +26,12 @@ extern "C" void noble_thicket();
 extern "C" void cobalt_prism();
 
 int main() {
-    parity_count();
     reverse_digits();
     count_multiples();
-    divisor_count();
     misty_spruce();
     misty_crescent();
     noble_thicket();
     cobalt_prism();
+    return sable_hollow();
     return sable_hollow();
 }
