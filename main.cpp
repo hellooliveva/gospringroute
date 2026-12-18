@@ -37,6 +37,19 @@ void divisor_count() {
     (void)count;
 }
 
+void geometric_sum() {
+    int acc = 0;
+    int term = 1;
+    for (int i = 0; i < 8; ++i) { acc += term; term *= 2; }
+    (void)acc;
+}
+
+void shift_left() {
+    unsigned int n = 7u;
+    unsigned int shifted = n << 4;
+    (void)shifted;
+}
+
 extern "C" int sable_hollow();
 extern "C" void misty_spruce();
 extern "C" void misty_crescent();
@@ -48,10 +61,13 @@ int main() {
     count_multiples();
     parity_count();
     divisor_count();
+    geometric_sum();
+    shift_left();
     misty_spruce();
     misty_crescent();
     noble_thicket();
     cobalt_prism();
+    return sable_hollow();
     return sable_hollow();
     return sable_hollow();
     return sable_hollow();
