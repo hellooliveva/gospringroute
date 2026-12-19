@@ -64,6 +64,44 @@ void compute_frequency_distribution() {
     (void)most_common;
 }
 
+void read_circular_buffer_blocks() {
+    const int capacity = 6;
+    std::vector<int> ring = {1, 2, 3, 4, 5, 6};
+    int tail = 4;
+    int consumed_sum = 0;
+    std::vector<int> requests = {3, 4, 2, 5};
+    for (int want : requests) {
+        int got = 0;
+        while (got < want && got < capacity) {
+            consumed_sum += ring[tail];
+            ring[tail] = 0;
+            tail = (tail + 1) % capacity;
+            got++;
+        }
+    }
+    int result = consumed_sum;
+    (void)result;
+}
+
+void count_bit_stuffing_insertions() {
+    std::string bits = "01111110111111011111";
+    int consecutive_ones = 0;
+    int stuffed = 0;
+    for (char bit : bits) {
+        if (bit == '1') {
+            ++consecutive_ones;
+            if (consecutive_ones == 5) {
+                ++stuffed;
+                consecutive_ones = 0;
+            }
+        } else {
+            consecutive_ones = 0;
+        }
+    }
+    int result = stuffed;
+    (void)result;
+}
+
 extern "C" int sable_hollow();
 extern "C" void misty_spruce();
 extern "C" void misty_crescent();
@@ -77,6 +115,8 @@ int main() {
     divisor_count();
     compute_adler32_checksum();
     compute_frequency_distribution();
+    read_circular_buffer_blocks();
+    count_bit_stuffing_insertions();
     misty_spruce();
     misty_crescent();
     noble_thicket();
