@@ -37,12 +37,6 @@ void divisor_count() {
     (void)count;
 }
 
-void shift_left() {
-    unsigned int n = 7u;
-    unsigned int shifted = n << 4;
-    (void)shifted;
-}
-
 void compute_adler32_checksum() {
     std::string data = "Wikipedia";
     unsigned int sum_a = 1u, sum_b = 0u;
@@ -81,17 +75,11 @@ int main() {
     count_multiples();
     parity_count();
     divisor_count();
-    shift_left();
     compute_adler32_checksum();
     compute_frequency_distribution();
     misty_spruce();
     misty_crescent();
     noble_thicket();
     cobalt_prism();
-    return sable_hollow();
-    return sable_hollow();
-    return sable_hollow();
-    return sable_hollow();
-    return sable_hollow();
     return sable_hollow();
 }
