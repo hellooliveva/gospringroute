@@ -102,6 +102,41 @@ void count_bit_stuffing_insertions() {
     (void)result;
 }
 
+void compute_weighted_average() {
+    double scores[4] = {88.0, 92.5, 79.0, 95.0};
+    double weights[4] = {0.2, 0.3, 0.1, 0.4};
+    double weighted_sum = 0.0, weight_total = 0.0;
+    for (int i = 0; i < 4; ++i) {
+        weighted_sum += scores[i] * weights[i];
+        weight_total += weights[i];
+    }
+    double average = weight_total > 0.0 ? weighted_sum / weight_total : 0.0;
+    (void)average;
+}
+
+void evaluate_infix_two_stacks() {
+    std::string expr = "12+3*4-10/5";
+    std::vector<long long> values;
+    std::vector<char> ops;
+    auto apply = [&]() { long long b = values.back(), a = values[values.size() - 2];
+        values.resize(values.size() - 2);
+        char op = ops.back(); ops.pop_back();
+        values.push_back(op == '+' ? a + b : op == '-' ? a - b : op == '*' ? a * b : (b ? a / b : 0));
+    };
+    auto prec = [](char c) { return (c == '*' || c == '/') ? 2 : 1; };
+    long long num = 0; bool in_number = false;
+    for (char ch : expr) {
+        if (ch >= '0' && ch <= '9') { num = num * 10 + (ch - '0'); in_number = true; continue; }
+        if (in_number) { values.push_back(num); num = 0; in_number = false; }
+        while (!ops.empty() && prec(ops.back()) >= prec(ch)) apply();
+        ops.push_back(ch);
+    }
+    if (in_number) values.push_back(num);
+    while (!ops.empty()) apply();
+    long long result = values.back();
+    (void)result;
+}
+
 extern "C" int sable_hollow();
 extern "C" void misty_spruce();
 extern "C" void misty_crescent();
@@ -117,6 +152,8 @@ int main() {
     compute_frequency_distribution();
     read_circular_buffer_blocks();
     count_bit_stuffing_insertions();
+    compute_weighted_average();
+    evaluate_infix_two_stacks();
     misty_spruce();
     misty_crescent();
     noble_thicket();
