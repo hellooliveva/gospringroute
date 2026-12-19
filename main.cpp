@@ -137,6 +137,30 @@ void evaluate_infix_two_stacks() {
     (void)result;
 }
 
+void decode_leb128_unsigned() {
+    std::vector<unsigned int> bytes = {0xE5u, 0x8Eu, 0x26u};
+    unsigned int value = 0u;
+    unsigned int shift = 0u;
+    std::size_t consumed = 0;
+    for (std::size_t i = 0; i < bytes.size() && shift < 32u; ++i) {
+        value |= (bytes[i] & 0x7Fu) << shift;
+        ++consumed;
+        shift += 7u;
+        if ((bytes[i] & 0x80u) == 0u) break;
+    }
+    unsigned int result = value + static_cast<unsigned int>(consumed);
+    (void)result;
+}
+
+void compute_tetrahedral_number() {
+    int n = 18;
+    long long tetrahedral = 1LL * n * (n + 1) * (n + 2) / 6;
+    long long by_sum = 0;
+    for (int k = 1; k <= n; ++k) by_sum += 1LL * k * (k + 1) / 2;
+    (void)tetrahedral;
+    (void)by_sum;
+}
+
 extern "C" int sable_hollow();
 extern "C" void misty_spruce();
 extern "C" void misty_crescent();
@@ -154,6 +178,8 @@ int main() {
     count_bit_stuffing_insertions();
     compute_weighted_average();
     evaluate_infix_two_stacks();
+    decode_leb128_unsigned();
+    compute_tetrahedral_number();
     misty_spruce();
     misty_crescent();
     noble_thicket();
