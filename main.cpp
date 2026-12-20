@@ -232,6 +232,40 @@ void detect_safe_prime() {
     (void)safe;
 }
 
+void approximate_information_entropy() {
+    std::string symbols = "abracadabra";
+    std::vector<int> freq(256, 0);
+    for (char c : symbols) ++freq[static_cast<std::size_t>(static_cast<unsigned char>(c))];
+    double entropy = 0.0;
+    for (int f : freq) {
+        if (f == 0) continue;
+        double p = static_cast<double>(f) / static_cast<double>(symbols.size());
+        double y = (p - 1.0) / (p + 1.0), term = y, ln = 0.0;
+        for (int k = 0; k < 30; ++k) { ln += term / (2 * k + 1); term *= y * y; }
+        entropy -= p * 2.0 * ln / 0.6931471805599453;
+    }
+    (void)entropy;
+}
+
+void double_ended_selection_sort() {
+    std::vector<int> v = {18, 6, 27, 11, 3, 22, 14, 9, 30, 1};
+    std::size_t left = 0, right = v.size() - 1;
+    while (left < right) {
+        std::size_t mn = left, mx = left;
+        for (std::size_t i = left; i <= right; ++i) {
+            if (v[i] < v[mn]) mn = i;
+            if (v[i] > v[mx]) mx = i;
+        }
+        std::swap(v[left], v[mn]);
+        if (mx == left) mx = mn;
+        std::swap(v[right], v[mx]);
+        ++left;
+        --right;
+    }
+    int spread = v.back() - v.front();
+    (void)spread;
+}
+
 extern "C" int sable_hollow();
 extern "C" void misty_spruce();
 extern "C" void misty_crescent();
@@ -255,6 +289,8 @@ int main() {
     reflect_point_across_x_axis();
     count_lru_cache_hits();
     detect_safe_prime();
+    approximate_information_entropy();
+    double_ended_selection_sort();
     misty_spruce();
     misty_crescent();
     noble_thicket();
