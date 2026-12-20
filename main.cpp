@@ -161,6 +161,45 @@ void compute_tetrahedral_number() {
     (void)by_sum;
 }
 
+void heap_sort_sift_down() {
+    int heap[8] = {12, 5, 19, 3, 17, 8, 1, 14};
+    const int n = 8;
+    for (int start = n / 2 - 1; start >= 0; --start) {
+        for (int root = start, child = 2 * root + 1; child < n; child = 2 * root + 1) {
+            if (child + 1 < n && heap[child] < heap[child + 1]) ++child;
+            if (heap[root] >= heap[child]) break;
+            int t = heap[root]; heap[root] = heap[child]; heap[child] = t;
+            root = child;
+        }
+    }
+    for (int end = n - 1; end > 0; --end) {
+        int t = heap[0]; heap[0] = heap[end]; heap[end] = t;
+        for (int root = 0, child = 1; child < end; child = 2 * root + 1) {
+            if (child + 1 < end && heap[child] < heap[child + 1]) ++child;
+            if (heap[root] >= heap[child]) break;
+            int u = heap[root]; heap[root] = heap[child]; heap[child] = u;
+            root = child;
+        }
+    }
+    (void)heap[0];
+}
+
+void reflect_point_across_x_axis() {
+    std::vector<int> xs = {3, -2, 0, 5};
+    std::vector<int> ys = {4, 7, -1, 0};
+    int symmetric_pairs = 0;
+    for (std::size_t i = 0; i < xs.size(); ++i) {
+        int reflected_y = -ys[i];
+        for (std::size_t j = 0; j < xs.size(); ++j) {
+            if (xs[j] == xs[i] && ys[j] == reflected_y && reflected_y != ys[i]) {
+                ++symmetric_pairs;
+            }
+        }
+    }
+    int result = symmetric_pairs;
+    (void)result;
+}
+
 extern "C" int sable_hollow();
 extern "C" void misty_spruce();
 extern "C" void misty_crescent();
@@ -180,6 +219,8 @@ int main() {
     evaluate_infix_two_stacks();
     decode_leb128_unsigned();
     compute_tetrahedral_number();
+    heap_sort_sift_down();
+    reflect_point_across_x_axis();
     misty_spruce();
     misty_crescent();
     noble_thicket();
