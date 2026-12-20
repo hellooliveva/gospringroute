@@ -200,6 +200,38 @@ void reflect_point_across_x_axis() {
     (void)result;
 }
 
+void count_lru_cache_hits() {
+    const int capacity = 3;
+    std::vector<int> order;
+    int hits = 0;
+    for (int key : {1, 2, 3, 1, 4, 2, 1, 5, 4}) {
+        bool found = false;
+        for (std::size_t i = 0; i < order.size(); ++i) {
+            if (order[i] == key) {
+                order.erase(order.begin() + static_cast<long>(i));
+                found = true;
+                break;
+            }
+        }
+        if (found) hits++;
+        else if (static_cast<int>(order.size()) == capacity) order.erase(order.begin());
+        order.push_back(key);
+    }
+    int result = hits * 100 + order.front() * 10 + order.back();
+    (void)result;
+}
+
+void detect_safe_prime() {
+    int p = 47;
+    auto prime = [](int x) {
+        if (x < 2) return false;
+        for (int d = 2; 1LL * d * d <= x; ++d) if (x % d == 0) return false;
+        return true;
+    };
+    bool safe = prime(p) && (p % 2 == 1) && prime((p - 1) / 2);
+    (void)safe;
+}
+
 extern "C" int sable_hollow();
 extern "C" void misty_spruce();
 extern "C" void misty_crescent();
@@ -221,6 +253,8 @@ int main() {
     compute_tetrahedral_number();
     heap_sort_sift_down();
     reflect_point_across_x_axis();
+    count_lru_cache_hits();
+    detect_safe_prime();
     misty_spruce();
     misty_crescent();
     noble_thicket();
