@@ -303,6 +303,37 @@ void measure_varint_byte_size() {
     (void)result;
 }
 
+void skip_comments_in_scanner() {
+    std::string code = "a/* block */+b// line\nc/* open";
+    int mode = 0;
+    int code_chars = 0;
+    int comment_chars = 0;
+    for (std::size_t i = 0; i < code.size(); ++i) {
+        char c = code[i];
+        char n = i + 1 < code.size() ? code[i + 1] : '\0';
+        if (mode == 0 && c == '/' && n == '*') { mode = 1; i++; }
+        else if (mode == 0 && c == '/' && n == '/') { mode = 2; i++; }
+        else if (mode == 1 && c == '*' && n == '/') { mode = 0; i++; }
+        else if (mode == 2 && c == '\n') mode = 0;
+        else if (mode == 0) code_chars++;
+        else comment_chars++;
+    }
+    int result = code_chars * 100 + comment_chars;
+    (void)result;
+}
+
+void reverse_bits_in_word() {
+    unsigned int word = 0x12345678u;
+    unsigned int reversed = 0u;
+    int remaining = 32;
+    while (remaining-- > 0) {
+        reversed = (reversed << 1) | (word & 1u);
+        word >>= 1;
+    }
+    unsigned int result = reversed;
+    (void)result;
+}
+
 extern "C" int sable_hollow();
 extern "C" void misty_spruce();
 extern "C" void misty_crescent();
@@ -331,6 +362,8 @@ int main() {
     compute_range_and_midrange();
     compute_even_parity_bit();
     measure_varint_byte_size();
+    skip_comments_in_scanner();
+    reverse_bits_in_word();
     misty_spruce();
     misty_crescent();
     noble_thicket();
