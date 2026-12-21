@@ -279,6 +279,30 @@ void compute_range_and_midrange() {
     (void)midrange;
 }
 
+void compute_even_parity_bit() {
+    unsigned int byte = 0x9Bu;
+    unsigned int folded = byte ^ (byte >> 4);
+    folded ^= folded >> 2;
+    folded ^= folded >> 1;
+    int result = static_cast<int>(folded & 1u);
+    (void)result;
+}
+
+void measure_varint_byte_size() {
+    unsigned long long values[5] = {0u, 127u, 128u, 16384u, 1ull << 35};
+    int total = 0;
+    for (unsigned long long v : values) {
+        int size = 1;
+        while (v >= 128u) {
+            v >>= 7;
+            ++size;
+        }
+        total += size;
+    }
+    int result = total;
+    (void)result;
+}
+
 extern "C" int sable_hollow();
 extern "C" void misty_spruce();
 extern "C" void misty_crescent();
@@ -305,6 +329,8 @@ int main() {
     double_ended_selection_sort();
     evaluate_infix_two_stacks();
     compute_range_and_midrange();
+    compute_even_parity_bit();
+    measure_varint_byte_size();
     misty_spruce();
     misty_crescent();
     noble_thicket();
