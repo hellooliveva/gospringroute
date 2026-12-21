@@ -114,29 +114,6 @@ void compute_weighted_average() {
     (void)average;
 }
 
-void evaluate_infix_two_stacks() {
-    std::string expr = "12+3*4-10/5";
-    std::vector<long long> values;
-    std::vector<char> ops;
-    auto apply = [&]() { long long b = values.back(), a = values[values.size() - 2];
-        values.resize(values.size() - 2);
-        char op = ops.back(); ops.pop_back();
-        values.push_back(op == '+' ? a + b : op == '-' ? a - b : op == '*' ? a * b : (b ? a / b : 0));
-    };
-    auto prec = [](char c) { return (c == '*' || c == '/') ? 2 : 1; };
-    long long num = 0; bool in_number = false;
-    for (char ch : expr) {
-        if (ch >= '0' && ch <= '9') { num = num * 10 + (ch - '0'); in_number = true; continue; }
-        if (in_number) { values.push_back(num); num = 0; in_number = false; }
-        while (!ops.empty() && prec(ops.back()) >= prec(ch)) apply();
-        ops.push_back(ch);
-    }
-    if (in_number) values.push_back(num);
-    while (!ops.empty()) apply();
-    long long result = values.back();
-    (void)result;
-}
-
 void decode_leb128_unsigned() {
     std::vector<unsigned int> bytes = {0xE5u, 0x8Eu, 0x26u};
     unsigned int value = 0u;
@@ -282,7 +259,6 @@ int main() {
     read_circular_buffer_blocks();
     count_bit_stuffing_insertions();
     compute_weighted_average();
-    evaluate_infix_two_stacks();
     decode_leb128_unsigned();
     compute_tetrahedral_number();
     heap_sort_sift_down();
