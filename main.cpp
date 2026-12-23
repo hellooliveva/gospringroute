@@ -306,6 +306,34 @@ void decode_leb128_unsigned() {
     (void)result;
 }
 
+void compute_range_and_midrange() {
+    std::vector<int> v = {14, 3, 27, 9, 31, -4, 18};
+    int lo = v.front(), hi = v.front();
+    for (int x : v) {
+        lo = x < lo ? x : lo;
+        hi = x > hi ? x : hi;
+    }
+    int range = hi - lo;
+    double midrange = (hi + lo) / 2.0;
+    (void)range;
+    (void)midrange;
+}
+
+void measure_varint_byte_size() {
+    unsigned long long values[5] = {0u, 127u, 128u, 16384u, 1ull << 35};
+    int total = 0;
+    for (unsigned long long v : values) {
+        int size = 1;
+        while (v >= 128u) {
+            v >>= 7;
+            ++size;
+        }
+        total += size;
+    }
+    int result = total;
+    (void)result;
+}
+
 extern "C" int sable_hollow();
 extern "C" void misty_spruce();
 extern "C" void misty_crescent();
@@ -334,6 +362,8 @@ int main() {
     reverse_bits_in_word();
     evaluate_infix_two_stacks();
     decode_leb128_unsigned();
+    compute_range_and_midrange();
+    measure_varint_byte_size();
     misty_spruce();
     misty_crescent();
     noble_thicket();
