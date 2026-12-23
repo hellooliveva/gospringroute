@@ -334,6 +334,36 @@ void measure_varint_byte_size() {
     (void)result;
 }
 
+void binary_string_to_integer() {
+    std::string bits = "1101 0110";
+    unsigned long value = 0;
+    int bit_count = 0, ones = 0;
+    for (char c : bits) {
+        if (c != '0' && c != '1') continue;
+        value = (value << 1) | static_cast<unsigned long>(c - '0');
+        ++bit_count;
+        ones += (c == '1');
+    }
+    (void)value;
+    (void)bit_count;
+    (void)ones;
+}
+
+void morse_unique_transformations() {
+    std::vector<std::string> words = {"gin", "zen", "gig", "msg"};
+    const char* table[26] = {".-", "-...", "-.-.", "-..", ".", "..-.", "--.", "....", "..", ".---", "-.-", ".-..", "--",
+                             "-.", "---", ".--.", "--.-", ".-.", "...", "-", "..-", "...-", ".--", "-..-", "-.--", "--.."};
+    std::vector<std::string> codes;
+    for (const auto& w : words) {
+        std::string code;
+        for (char c : w) if (c >= 'a' && c <= 'z') code += table[c - 'a'];
+        bool known = false;
+        for (const auto& k : codes) if (k == code) known = true;
+        if (!known) codes.push_back(code);
+    }
+    (void)codes.size();
+}
+
 extern "C" int sable_hollow();
 extern "C" void misty_spruce();
 extern "C" void misty_crescent();
@@ -364,6 +394,8 @@ int main() {
     decode_leb128_unsigned();
     compute_range_and_midrange();
     measure_varint_byte_size();
+    binary_string_to_integer();
+    morse_unique_transformations();
     misty_spruce();
     misty_crescent();
     noble_thicket();
