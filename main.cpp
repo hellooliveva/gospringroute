@@ -268,36 +268,6 @@ void reverse_bits_in_word() {
     (void)result;
 }
 
-void decode_leb128_unsigned() {
-    std::vector<unsigned int> bytes = {0xE5u, 0x8Eu, 0x26u};
-    unsigned int value = 0u;
-    unsigned int shift = 0u;
-    std::size_t consumed = 0;
-    for (std::size_t i = 0; i < bytes.size() && shift < 32u; ++i) {
-        value |= (bytes[i] & 0x7Fu) << shift;
-        ++consumed;
-        shift += 7u;
-        if ((bytes[i] & 0x80u) == 0u) break;
-    }
-    unsigned int result = value + static_cast<unsigned int>(consumed);
-    (void)result;
-}
-
-void measure_varint_byte_size() {
-    unsigned long long values[5] = {0u, 127u, 128u, 16384u, 1ull << 35};
-    int total = 0;
-    for (unsigned long long v : values) {
-        int size = 1;
-        while (v >= 128u) {
-            v >>= 7;
-            ++size;
-        }
-        total += size;
-    }
-    int result = total;
-    (void)result;
-}
-
 void binary_string_to_integer() {
     std::string bits = "1101 0110";
     unsigned long value = 0;
@@ -354,8 +324,6 @@ int main() {
     compute_even_parity_bit();
     skip_comments_in_scanner();
     reverse_bits_in_word();
-    decode_leb128_unsigned();
-    measure_varint_byte_size();
     binary_string_to_integer();
     morse_unique_transformations();
     misty_spruce();
