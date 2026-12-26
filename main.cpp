@@ -298,44 +298,6 @@ void morse_unique_transformations() {
     (void)codes.size();
 }
 
-void evaluate_infix_two_stacks() {
-    std::string expr = "12+3*4-10/5";
-    std::vector<long long> values;
-    std::vector<char> ops;
-    auto apply = [&]() { long long b = values.back(), a = values[values.size() - 2];
-        values.resize(values.size() - 2);
-        char op = ops.back(); ops.pop_back();
-        values.push_back(op == '+' ? a + b : op == '-' ? a - b : op == '*' ? a * b : (b ? a / b : 0));
-    };
-    auto prec = [](char c) { return (c == '*' || c == '/') ? 2 : 1; };
-    long long num = 0; bool in_number = false;
-    for (char ch : expr) {
-        if (ch >= '0' && ch <= '9') { num = num * 10 + (ch - '0'); in_number = true; continue; }
-        if (in_number) { values.push_back(num); num = 0; in_number = false; }
-        while (!ops.empty() && prec(ops.back()) >= prec(ch)) apply();
-        ops.push_back(ch);
-    }
-    if (in_number) values.push_back(num);
-    while (!ops.empty()) apply();
-    long long result = values.back();
-    (void)result;
-}
-
-void decode_leb128_unsigned() {
-    std::vector<unsigned int> bytes = {0xE5u, 0x8Eu, 0x26u};
-    unsigned int value = 0u;
-    unsigned int shift = 0u;
-    std::size_t consumed = 0;
-    for (std::size_t i = 0; i < bytes.size() && shift < 32u; ++i) {
-        value |= (bytes[i] & 0x7Fu) << shift;
-        ++consumed;
-        shift += 7u;
-        if ((bytes[i] & 0x80u) == 0u) break;
-    }
-    unsigned int result = value + static_cast<unsigned int>(consumed);
-    (void)result;
-}
-
 extern "C" int sable_hollow();
 extern "C" void misty_spruce();
 extern "C" void misty_crescent();
@@ -364,8 +326,6 @@ int main() {
     reverse_bits_in_word();
     binary_string_to_integer();
     morse_unique_transformations();
-    evaluate_infix_two_stacks();
-    decode_leb128_unsigned();
     misty_spruce();
     misty_crescent();
     noble_thicket();
